@@ -81,7 +81,7 @@ test("entrada do revendedor preserva contato e permite conhecer cadastro e recup
   await page.getByRole("link", { name: "Esqueci minha senha" }).click();
   await expect(page).toHaveURL(/\/revendedor\/recuperar-senha$/);
 });
-test("home, rodape e menu oferecem cadastro e entrada diretos", async ({ page }) => {
+test("home e rodape oferecem cadastro e menu permite escolher a area", async ({ page }) => {
   await page.goto("/");
   const [signup] = await Promise.all([
     page.waitForResponse(response => response.request().isNavigationRequest() && new URL(response.url()).pathname === "/revendedor/cadastro"),
@@ -95,9 +95,19 @@ test("home, rodape e menu oferecem cadastro e entrada diretos", async ({ page })
   const mobile = await menu.isVisible();
   if (mobile) await menu.click();
   const navigation = page.getByRole("navigation", { name: mobile ? "Navegação móvel" : "Navegação principal", exact: true });
+  await navigation.getByRole("link", { name: "Entrar", exact: true }).click();
+  await expect(page).toHaveURL(/\/entrar$/);
+  await expect(page.getByRole("heading", { name: "Escolha sua área" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Área do Revendedor/Parceiro", exact: true })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  expect((await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze()).violations).toEqual([]);
+  await page.getByRole("link", { name: "Área Adm", exact: true }).click();
+  await expect(page).toHaveURL(/\/revendedor\/entrar\?next=%2Fequipe$/);
+  await expect(page.getByRole("button", { name: "Entrar no painel da equipe" })).toBeVisible();
+  await page.goBack();
   const [login] = await Promise.all([
     page.waitForResponse(response => response.request().isNavigationRequest() && new URL(response.url()).pathname === "/revendedor/entrar"),
-    navigation.getByRole("link", { name: "Entrar", exact: true }).click(),
+    page.getByRole("link", { name: "Área do Revendedor/Parceiro", exact: true }).click(),
   ]);
   expect(login.ok()).toBe(true);
   await expect(page).toHaveURL(/\/revendedor\/entrar$/);

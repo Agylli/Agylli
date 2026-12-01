@@ -15,7 +15,7 @@ Site institucional e comercial da Agylli, com as Etapas 1 e 2 entregues e prepar
 - Schema/RLS em `supabase/migrations/`; testes locais com PostgreSQL PGlite e dados fictícios.
 - [Catálogo próprio para revenda e WhatsApp](docs/catalogo-revenda.md): equipe publica produtos, revendedor monta a seleção e registra o pedido antes de abrir o WhatsApp. A loja confirma desconto e condições manualmente. Requer a migration adicional do catálogo e cadastro de produtos reais.
 
-O código do portal está publicado. O projeto Supabase existente precisa receber a migração e as variáveis; serviços remotos, histórico real e envio de e-mail ainda requerem ativação/homologação. O menu “Seja Revendedor” e as chamadas de cadastro levam a `/revendedor/cadastro`; “Entrar” leva a `/revendedor/entrar`. O institucional continua funcionando sem essas credenciais. Preserve os relatórios anteriores como registros históricos.
+O código do portal está publicado. O projeto Supabase existente precisa receber a migração e as variáveis; serviços remotos, histórico real e envio de e-mail ainda requerem ativação/homologação. O menu “Seja Revendedor” e as chamadas de cadastro levam a `/revendedor/cadastro`; “Entrar” abre `/entrar`, com as opções “Área do Revendedor/Parceiro” e “Área Adm”. O institucional continua funcionando sem essas credenciais. Preserve os relatórios anteriores como registros históricos.
 
 ## Etapa 2 — preparação comercial
 

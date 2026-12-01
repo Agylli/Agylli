@@ -64,7 +64,7 @@ describe("Entrada publica para o cadastro do revendedor", () => {
     vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "");
     vi.stubEnv("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", "");
     expect(brand.navigation.find(item => item.label === "Seja Revendedor")?.href).toBe("/revendedor/cadastro");
-    expect(brand.navigation.find(item => item.label === "Entrar")?.href).toBe("/revendedor/entrar");
+    expect(brand.navigation.find(item => item.label === "Entrar")?.href).toBe("/entrar");
     const banner = renderToStaticMarkup(createElement(WholesaleBanner));
     expect(primarySignupLinks(banner)).toHaveLength(1);
     const wholesale = renderToStaticMarkup(createElement(WholesalePage));

@@ -6,7 +6,7 @@ Em 12/11/2026 a Agylli escolheu [catálogo próprio de revenda e atendimento Wha
 
 ## Fluxo implementado
 
-1. O menu “Seja Revendedor”, a chamada “Quero ser revendedor” da homepage e os botões “Solicitar acesso ao atacado” levam diretamente a `/revendedor/cadastro`, mesmo antes da configuração do Supabase. O menu “Entrar”, o rodapé e `/atacado` oferecem entrada para `/revendedor/entrar`. Os contatos e o acesso externo B2B, quando configurado, continuam disponíveis. A falta das variáveis bloqueia os formulários com uma mensagem de preparação; não esconde os links de acesso.
+1. O menu “Seja Revendedor”, a chamada “Quero ser revendedor” da homepage e os botões “Solicitar acesso ao atacado” levam diretamente a `/revendedor/cadastro`, mesmo antes da configuração do Supabase. O menu “Entrar” abre `/entrar`, onde “Área do Revendedor/Parceiro” leva a `/revendedor/entrar` e “Área Adm” ao login da equipe. O rodapé e `/atacado` oferecem entrada direta para revendedores. Os contatos e o acesso externo B2B, quando configurado, continuam disponíveis. A falta das variáveis bloqueia os formulários com uma mensagem de preparação; não esconde os links de acesso.
 
    Os links de cadastro e entrada abrem a página diretamente no navegador. Abrir cadastro, entrada, recuperação ou reenvio de confirmação dispensa a renovação da sessão, inclusive quando há um cookie antigo. O envio desses formulários também dispensa a renovação prévia. A redefinição de senha e as páginas protegidas continuam usando a sessão.
 2. Cadastro com nome, e-mail, senha de no mínimo seis caracteres, telefone e unidade. Confirmação do e-mail no Supabase e aprovação manual no painel. O mínimo de seis caracteres também vale para a redefinição e deve ser aceito pela política de senha do Supabase Auth.

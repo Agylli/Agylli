@@ -2,7 +2,9 @@ export const resellerPasswordMinLength = 6;
 
 export const resellerPortal = {
   home: "/revendedor",
+  access: "/entrar",
   login: "/revendedor/entrar",
+  teamLogin: "/revendedor/entrar?next=%2Fequipe",
   signup: "/revendedor/cadastro",
   team: "/equipe",
   requestLimit: 20,

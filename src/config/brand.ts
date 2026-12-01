@@ -29,7 +29,7 @@ export const brand = {
     { label: "Sobre Nós", href: "/sobre" },
     { label: "Onde atuamos", href: "/onde-atuamos" },
     { label: "Contato", href: "/contato" },
-    { label: "Entrar", href: resellerPortal.login },
+    { label: "Entrar", href: resellerPortal.access },
   ],
   labels: { retail: "Comprar no varejo", wholesale: "Comprar no atacado", request: "Solicitar acesso ao atacado" },
   provisional: "Seleção ilustrativa. Consulte catálogo, preços e disponibilidade nos canais oficiais.",
