@@ -30,11 +30,8 @@ export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
   response.headers.set("Cache-Control", "private, no-store");
   response.headers.set("Referrer-Policy", "no-referrer");
-  // Public forms render without a session, even if the browser still has an old cookie.
-  if (
-    (request.method === "GET" || request.method === "HEAD") &&
-    publicAuthPages.has(request.nextUrl.pathname)
-  ) return response;
+  // Public forms and their actions do not need to refresh a previous session.
+  if (publicAuthPages.has(request.nextUrl.pathname)) return response;
 
   const settings = supabaseSettings();
   if (!settings) return response;

@@ -2,6 +2,7 @@
 import { cookies } from "next/headers";
 import { supabaseSettings } from "@/integrations/supabase/settings";
 import { redirect } from "next/navigation";
+import { resellerPasswordMinLength } from "@/config/reseller";
 import { serverSupabase } from "@/integrations/supabase/server";
 import { portalOrigin } from "@/lib/reseller/origin";
 import { emailAddress } from "@/lib/urls";
@@ -17,27 +18,36 @@ const unavailable: ActionState = {
   error:
     "O acesso online está em preparação. Fale com sua unidade de atendimento.",
 };
+const signInUnavailable = {
+  error: "O serviço de acesso está temporariamente indisponível. Tente novamente em instantes.",
+};
+
 export async function signIn(
   _: ActionState,
   form: FormData,
 ): Promise<ActionState> {
-  const db = await serverSupabase();
-  if (!db) return unavailable;
-  const email = emailAddress(textField(form, "email")),
-    password = form.get("password");
-  if (!email || typeof password !== "string" || password.length > 128)
+  const email = emailAddress(textField(form, "email"));
+  const password = form.get("password");
+  if (!email || typeof password !== "string" || !password || password.length > 128)
     return { error: "Confira seu e-mail e sua senha." };
+
+  const db = await serverSupabase(8_000);
+  if (!db) return unavailable;
   try {
     const { error } = await db.auth.signInWithPassword({ email, password });
-    if (error)
-      return {
-        error:
-          "Não foi possível entrar. Confira seus dados e a confirmação do e-mail.",
-      };
+    if (error) {
+      if (error.code === "invalid_credentials" || error.code === "email_not_confirmed") {
+        return {
+          error: "Não foi possível entrar. Confira seus dados e a confirmação do e-mail.",
+        };
+      }
+      if (error.status === 429) {
+        return { error: "Muitas tentativas de acesso. Aguarde alguns instantes e tente novamente." };
+      }
+      return signInUnavailable;
+    }
   } catch {
-    return {
-      error: "Não foi possível conectar agora. Tente novamente em instantes.",
-    };
+    return signInUnavailable;
   }
   const destination = await destinationAfterAuthentication(db, textField(form, "next"));
   redirect(destination);
@@ -166,7 +176,7 @@ export async function resetPassword(
       ? String(form.get("password"))
       : "";
   if (!validPassword(password) || password !== form.get("passwordConfirmation"))
-    return { error: "Use de 12 a 128 caracteres e repita a mesma senha." };
+    return { error: `Use de ${resellerPasswordMinLength} a 128 caracteres e repita a mesma senha.` };
   const { error } = await db.auth.updateUser({ password });
   if (error)
     return {

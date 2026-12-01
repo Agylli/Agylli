@@ -8,8 +8,8 @@ Em 12/11/2026 a Agylli escolheu [catálogo próprio de revenda e atendimento Wha
 
 1. O menu “Seja Revendedor”, a chamada “Quero ser revendedor” da homepage e os botões “Solicitar acesso ao atacado” levam diretamente a `/revendedor/cadastro`, mesmo antes da configuração do Supabase. O menu “Entrar”, o rodapé e `/atacado` oferecem entrada para `/revendedor/entrar`. Os contatos e o acesso externo B2B, quando configurado, continuam disponíveis. A falta das variáveis bloqueia os formulários com uma mensagem de preparação; não esconde os links de acesso.
 
-   Os links de cadastro e entrada abrem a página diretamente no navegador. Abrir cadastro, entrada, recuperação ou reenvio de confirmação dispensa a renovação da sessão, inclusive quando há um cookie antigo. A redefinição de senha e as páginas protegidas continuam usando a sessão.
-2. Cadastro com nome, e-mail, senha de no mínimo 12 caracteres, telefone e unidade. Confirmação do e-mail no Supabase e aprovação manual no painel.
+   Os links de cadastro e entrada abrem a página diretamente no navegador. Abrir cadastro, entrada, recuperação ou reenvio de confirmação dispensa a renovação da sessão, inclusive quando há um cookie antigo. O envio desses formulários também dispensa a renovação prévia. A redefinição de senha e as páginas protegidas continuam usando a sessão.
+2. Cadastro com nome, e-mail, senha de no mínimo seis caracteres, telefone e unidade. Confirmação do e-mail no Supabase e aprovação manual no painel. O mínimo de seis caracteres também vale para a redefinição e deve ser aceito pela política de senha do Supabase Auth.
 3. Revendedor aprovado acessa resumo, pedidos, compras confirmadas, catálogos/materiais, benefícios e dados da conta. Recuperação de senha e saída estão incluídas.
 4. `/revendedor/solicitar` recebe produtos pelo nome/código e quantidade; não usa o catálogo ilustrativo como dado comercial. Unidade, produtos e reconhecimento das condições são obrigatórios. Não há pagamento, preço calculado, reserva nem baixa de saldo.
 5. A transação registra solicitação, itens, evento inicial e aviso pendente. Só então tenta enviar o e-mail. Falha de envio mantém o pedido no painel.

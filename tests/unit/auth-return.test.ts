@@ -10,7 +10,7 @@ import { canonicalPortalUrl } from "@/lib/reseller/auth-return";
 import { proxy } from "@/proxy";
 import { GET as confirm } from "@/app/auth/confirm/route";
 import { GET as callback } from "@/app/auth/callback/route";
-import { resendConfirmation } from "@/app/revendedor/actions";
+import { resendConfirmation, signIn } from "@/app/revendedor/actions";
 
 const origin = "https://institucional.example";
 const verify = vi.fn(), exchange = vi.fn(), resend = vi.fn(), role = vi.fn();
@@ -78,7 +78,7 @@ describe("Origem e retorno seguro da autenticacao", () => {
       await proxy(new NextRequest(`${origin}${path}`, { headers }));
     }
     await proxy(new NextRequest(`${origin}/revendedor/entrar`, { method: "POST", headers }));
-    expect(getUser).toHaveBeenCalledTimes(5);
+    expect(getUser).toHaveBeenCalledTimes(4);
   });
   it("recuperacao valida abre apenas a tela de nova senha", async () => {
     const result = await confirm(new NextRequest(`${origin}/auth/confirm?token_hash=FICTICIO&type=recovery&next=/equipe`));
@@ -151,5 +151,27 @@ describe("Reenvio de confirmacao solicitado pelo visitante", () => {
     server.mockResolvedValue(null);
     expect((await resendConfirmation({}, form())).error).toContain("em preparação");
     expect(resend).not.toHaveBeenCalled();
+  });
+});
+
+describe("Entrada do revendedor", () => {
+  it.each([
+    [{ code: "invalid_credentials", status: 400 }, "Confira seus dados"],
+    [{ code: "email_not_confirmed", status: 400 }, "Confira seus dados"],
+    [{ status: 503 }, "temporariamente indisponível"],
+    [{ status: 0 }, "temporariamente indisponível"],
+    [{ status: 429 }, "Muitas tentativas"],
+  ])("identifica o resultado da autenticação sem expor detalhes (%j)", async (error, message) => {
+    const signInWithPassword = vi.fn().mockResolvedValue({ error });
+    server.mockResolvedValue({ auth: { signInWithPassword } });
+    const form = new FormData();
+    form.set("email", "ficticio@example.invalid");
+    form.set("password", "senha antiga 123");
+
+    expect((await signIn({}, form)).error).toContain(message);
+    expect(signInWithPassword).toHaveBeenCalledExactlyOnceWith({
+      email: "ficticio@example.invalid",
+      password: "senha antiga 123",
+    });
   });
 });

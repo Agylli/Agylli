@@ -7,6 +7,7 @@ import {
   resetPassword,
   resendConfirmation,
 } from "@/app/revendedor/actions";
+import { resellerPasswordMinLength } from "@/config/reseller";
 import { locations } from "@/config/locations";
 export type AuthScreen =
   "entrar" | "cadastro" | "recuperar-senha" | "redefinir-senha" | "reenviar-confirmacao";
@@ -80,12 +81,12 @@ export function AuthForm({
             autoComplete={
               screen === "entrar" ? "current-password" : "new-password"
             }
-            minLength={screen === "entrar" ? 1 : 12}
+            minLength={screen === "entrar" ? 1 : resellerPasswordMinLength}
             maxLength={128}
             required
           />
           {screen !== "entrar" && (
-            <span className="portal-hint">Use pelo menos 12 caracteres.</span>
+            <span className="portal-hint">Use pelo menos {resellerPasswordMinLength} caracteres.</span>
           )}
         </label>
       )}
@@ -97,7 +98,7 @@ export function AuthForm({
             name="passwordConfirmation"
             type="password"
             autoComplete="new-password"
-            minLength={12}
+            minLength={resellerPasswordMinLength}
             maxLength={128}
             required
           />

@@ -1,6 +1,7 @@
 import { locations } from "@/config/locations";
 import {
   resellerPortal,
+  resellerPasswordMinLength,
   statusTransitions,
   type RequestStatus,
 } from "@/config/reseller";
@@ -29,7 +30,7 @@ export function validUnit(value: string): boolean {
   return locations.some((unit) => unit.id === value);
 }
 export function validPassword(value: string): boolean {
-  return value.length >= 12 && value.length <= 128;
+  return value.length >= resellerPasswordMinLength && value.length <= 128;
 }
 export function signupInput(form: FormData) {
   const name = textField(form, "name"),
@@ -45,7 +46,7 @@ export function signupInput(form: FormData) {
   if (!email || email.length > 254)
     throw new Error("Informe um e-mail válido.");
   if (!validPassword(password))
-    throw new Error("Use uma senha com 12 a 128 caracteres.");
+    throw new Error(`Use uma senha com ${resellerPasswordMinLength} a 128 caracteres.`);
   if (!/^[+\d ()-]{10,24}$/.test(phone) || phone.replace(/\D/g, "").length < 10)
     throw new Error("Informe um telefone com DDD.");
   if (!validUnit(unit)) throw new Error("Escolha uma unidade de atendimento.");

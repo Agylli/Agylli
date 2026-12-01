@@ -4,11 +4,23 @@ import { createClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
 import { supabaseSettings } from "./settings";
 
-export async function serverSupabase() {
+export async function serverSupabase(timeoutMs?: number) {
   const settings = supabaseSettings();
   if (!settings) return null;
   const store = await cookies();
   return createServerClient(settings.url, settings.key, {
+    ...(timeoutMs && {
+      global: {
+        fetch(input, init) {
+          const timeout = AbortSignal.timeout(timeoutMs);
+          const signal = init?.signal ?? (input instanceof Request ? input.signal : null);
+          return fetch(input, {
+            ...init,
+            signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
+          });
+        },
+      },
+    }),
     cookieOptions: {
       httpOnly: true,
       sameSite: "lax",

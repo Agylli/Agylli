@@ -51,6 +51,13 @@ for (const route of routes) {
       await expect(page.getByLabel("E-mail", { exact: true })).toBeDisabled();
       await expect(page.getByRole("status")).toContainText("em preparação");
     }
+    if (route === "/revendedor/cadastro") {
+      await expect(page.locator("#reseller-password")).toHaveAttribute("minlength", "6");
+    }
+    if (route === "/revendedor/redefinir-senha") {
+      await expect(page.locator("#reseller-password")).toHaveAttribute("minlength", "6");
+      await expect(page.locator("#password-confirmation")).toHaveAttribute("minlength", "6");
+    }
     expect(errors).toEqual([]);
     await page.screenshot({
       path: `test-results/screenshots/portal-${route.replaceAll("/", "-")}-${testInfo.project.name}.png`,

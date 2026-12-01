@@ -70,6 +70,8 @@ describe("Entradas nao confiaveis do portal", () => {
   it("cadastro exige contato, senha adequada, unidade real e consentimento", () => {
     const form = signupForm();
     expect(signupInput(form).email).toBe("ficticio@example.invalid");
+    form.set("password", "Abc1!x");
+    expect(signupInput(form).password).toBe("Abc1!x");
     for (const [key, value] of [
       ["email", "invalido"],
       ["password", "curta"],
