@@ -59,6 +59,27 @@ describe("Origem e retorno seguro da autenticacao", () => {
     expect(result.headers.get("cache-control")).toContain("no-store");
     expect(result.headers.get("referrer-policy")).toBe("no-referrer");
   });
+  it("abre formularios publicos sem renovar um cookie antigo e mantem a renovacao nas rotas com sessao", async () => {
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "https://teste.supabase.co");
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", "sb_publishable_ficticia");
+    const getUser = vi.fn().mockResolvedValue({ error: { code: "session_not_found" } });
+    ssr.mockReturnValue({ auth: { getUser } });
+    const headers = { cookie: "sb-teste-auth-token=sessao-antiga" };
+
+    for (const screen of ["cadastro", "entrar", "recuperar-senha", "reenviar-confirmacao"]) {
+      const response = await proxy(new NextRequest(`${origin}/revendedor/${screen}?next=%2Fequipe`, { headers }));
+      expect(response.status).toBe(200);
+      expect(response.headers.get("cache-control")).toBe("private, no-store");
+      expect(response.headers.get("referrer-policy")).toBe("no-referrer");
+    }
+    expect(ssr).not.toHaveBeenCalled();
+
+    for (const path of ["/revendedor", "/equipe", "/revendedor/redefinir-senha", "/auth/callback"]) {
+      await proxy(new NextRequest(`${origin}${path}`, { headers }));
+    }
+    await proxy(new NextRequest(`${origin}/revendedor/entrar`, { method: "POST", headers }));
+    expect(getUser).toHaveBeenCalledTimes(5);
+  });
   it("recuperacao valida abre apenas a tela de nova senha", async () => {
     const result = await confirm(new NextRequest(`${origin}/auth/confirm?token_hash=FICTICIO&type=recovery&next=/equipe`));
     expect(result.headers.get("location")).toBe(`${origin}/revendedor/redefinir-senha`);

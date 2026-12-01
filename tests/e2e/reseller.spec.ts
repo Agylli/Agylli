@@ -76,7 +76,11 @@ test("entrada do revendedor preserva contato e permite conhecer cadastro e recup
 });
 test("home, rodape e menu oferecem cadastro e entrada diretos", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("link", { name: "Quero ser revendedor", exact: true }).click();
+  const [signup] = await Promise.all([
+    page.waitForResponse(response => response.request().isNavigationRequest() && new URL(response.url()).pathname === "/revendedor/cadastro"),
+    page.getByRole("link", { name: "Quero ser revendedor", exact: true }).click(),
+  ]);
+  expect(signup.ok()).toBe(true);
   await expect(page).toHaveURL(/\/revendedor\/cadastro$/);
   await page.getByRole("navigation", { name: "Canais de compra" }).getByRole("link", { name: "Cadastro de revendedor", exact: true }).click();
   await expect(page).toHaveURL(/\/revendedor\/cadastro$/);
@@ -84,7 +88,11 @@ test("home, rodape e menu oferecem cadastro e entrada diretos", async ({ page })
   const mobile = await menu.isVisible();
   if (mobile) await menu.click();
   const navigation = page.getByRole("navigation", { name: mobile ? "Navegação móvel" : "Navegação principal", exact: true });
-  await navigation.getByRole("link", { name: "Entrar", exact: true }).click();
+  const [login] = await Promise.all([
+    page.waitForResponse(response => response.request().isNavigationRequest() && new URL(response.url()).pathname === "/revendedor/entrar"),
+    navigation.getByRole("link", { name: "Entrar", exact: true }).click(),
+  ]);
+  expect(login.ok()).toBe(true);
   await expect(page).toHaveURL(/\/revendedor\/entrar$/);
   await page.getByRole("link", { name: "Ainda não tenho cadastro" }).click();
   await expect(page).toHaveURL(/\/revendedor\/cadastro$/);

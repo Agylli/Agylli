@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { NavigationLink } from "@/components/ui/navigation-link";
 import { ArrowUpRight, PackageOpen, LogOut } from "lucide-react";
 import type { ReactNode } from "react";
 import { signOut } from "@/app/revendedor/actions";
@@ -23,9 +24,9 @@ export function PortalUnavailable() {
       <Link className="button button-primary" href="/contato?assunto=revenda">
         Falar com minha unidade <ArrowUpRight size={18} aria-hidden="true" />
       </Link>
-      <Link href="/revendedor/entrar" className="inline-link">
+      <NavigationLink href="/revendedor/entrar" className="inline-link">
         Conhecer a área de acesso
-      </Link>
+      </NavigationLink>
     </section>
   );
 }

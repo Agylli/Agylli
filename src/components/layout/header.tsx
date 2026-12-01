@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { NavigationLink } from "@/components/ui/navigation-link";
 import { usePathname } from "next/navigation";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -26,13 +27,13 @@ export function Header() {
       <div className="container header-inner">
         <Link href="/" className="wordmark" aria-label="Agylli Cosméticos — início" onClick={() => setOpen(false)}><BrandLogo /></Link>
         <nav aria-label="Navegação principal" className="desktop-nav">
-          {brand.navigation.map(item => <Link key={item.href} href={item.href} aria-current={pathname === item.href ? "page" : undefined}>{item.label}</Link>)}
+          {brand.navigation.map(item => <NavigationLink key={item.href} href={item.href} aria-current={pathname === item.href ? "page" : undefined}>{item.label}</NavigationLink>)}
         </nav>
         <Link className="header-shop" href={brand.links.retail}>Conheça a loja <ArrowUpRight size={16} aria-hidden="true" /></Link>
         <button ref={menuButton} className="menu-toggle" type="button" aria-expanded={open} aria-controls="mobile-navigation" aria-label={open ? "Fechar menu" : "Abrir menu"} onClick={() => setOpen(!open)}>{open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}</button>
       </div>
       <nav id="mobile-navigation" className="mobile-nav" aria-label="Navegação móvel" hidden={!open}>
-        {brand.navigation.map(item => <Link key={item.href} href={item.href} aria-current={pathname === item.href ? "page" : undefined} onClick={() => setOpen(false)}>{item.label}<ArrowUpRight size={18} aria-hidden="true" /></Link>)}
+        {brand.navigation.map(item => <NavigationLink key={item.href} href={item.href} aria-current={pathname === item.href ? "page" : undefined} onClick={() => setOpen(false)}>{item.label}<ArrowUpRight size={18} aria-hidden="true" /></NavigationLink>)}
         <Link href={brand.links.retail} className="mobile-shop" onClick={() => setOpen(false)}>Comprar no varejo<ArrowUpRight size={18} aria-hidden="true" /></Link>
       </nav>
     </header>

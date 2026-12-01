@@ -2,6 +2,14 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { supabaseSettings } from "@/integrations/supabase/settings";
 import { canonicalPortalUrl } from "@/lib/reseller/auth-return";
+import { resellerPortal } from "@/config/reseller";
+
+const publicAuthPages = new Set([
+  resellerPortal.signup,
+  resellerPortal.login,
+  "/revendedor/recuperar-senha",
+  "/revendedor/reenviar-confirmacao",
+]);
 
 export async function proxy(request: NextRequest) {
   const canonical = canonicalPortalUrl(
@@ -22,6 +30,12 @@ export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
   response.headers.set("Cache-Control", "private, no-store");
   response.headers.set("Referrer-Policy", "no-referrer");
+  // Public forms render without a session, even if the browser still has an old cookie.
+  if (
+    (request.method === "GET" || request.method === "HEAD") &&
+    publicAuthPages.has(request.nextUrl.pathname)
+  ) return response;
+
   const settings = supabaseSettings();
   if (!settings) return response;
   const supabase = createServerClient(settings.url, settings.key, {

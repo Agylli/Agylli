@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { NavigationLink } from "@/components/ui/navigation-link";
 import { PageIntro } from "@/components/marketing/page-intro";
 import { LocationCards } from "@/components/marketing/location-cards";
 import { supabaseSettings } from "@/integrations/supabase/settings";
@@ -52,12 +53,12 @@ export default async function ContactPage({
                 ? locationContent.resellerPortalNotice
                 : locationContent.resellerNotice}
             </p>
-            <Link href={resellerPortal.signup} className="inline-link">
+            <NavigationLink href={resellerPortal.signup} className="inline-link">
               Fazer meu cadastro de revendedor
-            </Link>
-            <Link href={resellerPortal.login} className="inline-link">
+            </NavigationLink>
+            <NavigationLink href={resellerPortal.login} className="inline-link">
               Acessar minha área de revendedor
-            </Link>
+            </NavigationLink>
           </aside>
         )}
         <LocationCards />

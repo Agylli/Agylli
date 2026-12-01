@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { NavigationLink } from "@/components/ui/navigation-link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Check } from "lucide-react";
 import { AuthForm, type AuthScreen } from "@/components/reseller/auth-form";
@@ -100,10 +101,10 @@ export default async function AuthPage({
         />
         <div className="portal-auth-links">
           {screen !== "entrar" && (
-            <Link href="/revendedor/entrar">
+            <NavigationLink href="/revendedor/entrar">
               Já tenho cadastro. Entrar{" "}
               <ArrowRight size={15} aria-hidden="true" />
-            </Link>
+            </NavigationLink>
           )}
           {screen === "entrar" && (
             <>
@@ -113,10 +114,10 @@ export default async function AuthPage({
               <Link href="/revendedor/reenviar-confirmacao">
                 Reenviar e-mail de confirmação
               </Link>
-              {teamAccess ? <Link href="/revendedor/entrar">Entrar na área do revendedor</Link> : <Link href="/revendedor/cadastro">
+              {teamAccess ? <NavigationLink href="/revendedor/entrar">Entrar na área do revendedor</NavigationLink> : <NavigationLink href="/revendedor/cadastro">
                 Ainda não tenho cadastro{" "}
                 <ArrowRight size={15} aria-hidden="true" />
-              </Link>}
+              </NavigationLink>}
             </>
           )}
           <Link href="/contato?assunto=revenda">

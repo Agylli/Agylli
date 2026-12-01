@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { NavigationLink } from "@/components/ui/navigation-link";
 import { ActionLink } from "@/components/ui/action-link";
 import { supabaseSettings } from "@/integrations/supabase/settings";
 import { resellerPortal } from "@/config/reseller";
@@ -30,9 +31,9 @@ export function WholesaleAccess() {
         <p className="small-note">
           {portalReady ? content.availableNote : content.preparingNote}
         </p>
-        <Link href={resellerPortal.login} className="button button-secondary">
+        <NavigationLink href={resellerPortal.login} className="button button-secondary">
           Já sou revendedor: acessar minha área
-        </Link>
+        </NavigationLink>
         <Link href="/contato?assunto=revenda" className="inline-link">
           Preciso de ajuda com meu cadastro
         </Link>
